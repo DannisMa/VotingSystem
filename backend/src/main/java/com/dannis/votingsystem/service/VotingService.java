@@ -6,10 +6,10 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.dannis.votingsystem.dto.VoteRequest;
-// import com.dannis.votingsystem.dto.UserVotingRecordResponse;
+import com.dannis.votingsystem.dto.UserVotingRecordResponse;
 import com.dannis.votingsystem.dto.VotingItemResponse;
 import com.dannis.votingsystem.repository.VotingItemRepository;
-// import com.dannis.votingsystem.repository.VotingRecordRepository;
+import com.dannis.votingsystem.repository.VotingRecordRepository;
 
 import lombok.RequiredArgsConstructor;
 
@@ -17,7 +17,7 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class VotingService {
     private final VotingItemRepository votingItemRepository;
-    // private final VotingRecordRepository votingRecordRepository;
+    private final VotingRecordRepository votingRecordRepository;
 
     public List<VotingItemResponse> getAllVotingItems() {
         List<VotingItemResponse> votingItems = votingItemRepository.findAllByOrderByIdAsc()
@@ -42,17 +42,18 @@ public class VotingService {
         }
     }
 
-    // public List<UserVotingRecordResponse> getUserVotingRecords(String userName)
-    // {
-    //     List<UserVotingRecordResponse> records = votingRecordRepository.findByUserName(userName)
-    //         .stream()
-    //         .map(record -> new UserVotingRecordResponse(
-    //             record.getId(),
-    //             record.getUserName(),
-    //             record.getVotingItem().getId(),
-    //             record.getVotingItem().getItemName()
-    //         ))
-    //         .toList();
-    //     return records;
-    // }
+    @Transactional(readOnly = true)
+    public List<UserVotingRecordResponse> getUserVotingRecords(String userName)
+    {
+        List<UserVotingRecordResponse> records = votingRecordRepository.findByUserName(userName)
+            .stream()
+            .map(record -> new UserVotingRecordResponse(
+                record.getId(),
+                record.getUserName(),
+                record.getVotingItem().getId(),
+                record.getVotingItem().getItemName()
+            ))
+            .toList();
+        return records;
+    }
 }
