@@ -14,11 +14,11 @@ const fetchItems = async () =>
 {
     try 
     {
-        const response = await fetch(`${API_URL}/items`);
-        const data = await response.json();
+        const response = await axios.get(`${API_URL}/items`);
+        const data = response.data;
         items.value = data.map(item => ({
-            ...item,
-            editingName: item.itemName 
+        ...item,
+        editingName: item.itemName
         }));
     }   
     catch (error) 
