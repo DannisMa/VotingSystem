@@ -14,6 +14,7 @@ import com.dannis.votingsystem.dto.VoteRequest;
 import com.dannis.votingsystem.dto.VotingItemResponse;
 import com.dannis.votingsystem.service.VotingService;
 
+import jakarta.annotation.security.PermitAll;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.PostMapping;
 
@@ -27,8 +28,10 @@ public class VotingController
        private final VotingService votingService;
        
        @GetMapping("/items")
+       @PermitAll
        public List<VotingItemResponse> getAllVotingItems() 
        {
+          System.console().printf("Number of voting items: %d\n", votingService.getAllVotingItems().size());
         return votingService.getAllVotingItems();
        }
 
