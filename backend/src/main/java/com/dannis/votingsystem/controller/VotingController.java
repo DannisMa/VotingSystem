@@ -35,8 +35,7 @@ public class VotingController
        @PermitAll
        public List<VotingItemResponse> getAllVotingItems() 
        {
-          System.console().printf("Number of voting items: %d\n", votingService.getAllVotingItems().size());
-        return votingService.getAllVotingItems();
+          return votingService.getAllVotingItems();
        }
 
        @PostMapping("/item")
@@ -60,7 +59,8 @@ public class VotingController
        @PutMapping("/item")
        public void updateItemName(@RequestParam("itemId") Long itemId, @RequestParam("newName") String newName)
        {
-        
+          System.console().printf("Update %d to %s\n", itemId, newName);
+          votingService.updateItemsName(itemId, newName);
        }
        @DeleteMapping("/item")
        public void deleteItem(@RequestParam("itemId") Long itemId)

@@ -7,6 +7,7 @@ import java.util.List;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.jpa.repository.query.Procedure;
 import org.springframework.data.repository.query.Param;
 
 import com.dannis.votingsystem.entity.VotingItem;
@@ -23,4 +24,7 @@ public interface VotingItemRepository extends JpaRepository<VotingItem, Long>
     @Modifying
     @Query(value = "CALL sp_add_item(:itemName)", nativeQuery = true)
     void addItem(@Param("itemName") String itemName);
+
+    @Procedure("sp_update_item_name")
+    void updateItemsName(Long itemId, String newName);
 }
