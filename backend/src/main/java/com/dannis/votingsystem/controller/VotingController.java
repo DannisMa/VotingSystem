@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.dannis.votingsystem.dto.UserVotingRecordResponse;
@@ -36,7 +37,7 @@ public class VotingController
        }
 
        @PostMapping("/item")
-       public void addItem(String itemName)
+       public void addItem(@RequestParam("itemName") String itemName)
        {
         votingService.addItem(itemName);
        }
