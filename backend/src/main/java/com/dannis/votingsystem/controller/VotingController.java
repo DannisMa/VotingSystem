@@ -17,6 +17,7 @@ import com.dannis.votingsystem.dto.VotingItemResponse;
 import com.dannis.votingsystem.service.VotingService;
 
 import jakarta.annotation.security.PermitAll;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -45,7 +46,7 @@ public class VotingController
        }
 
        @PostMapping("/vote")
-       public void vote(@RequestBody VoteRequest request)
+       public void vote(@Valid @RequestBody VoteRequest request)
        {
         votingService.vote(request);
        }
