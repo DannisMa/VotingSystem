@@ -19,6 +19,9 @@ import com.dannis.votingsystem.service.VotingService;
 
 import jakarta.annotation.security.PermitAll;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -41,7 +44,12 @@ public class VotingController
        }
 
        @PostMapping("/item")
-       public void addItem(@RequestParam("itemName") String itemName)
+       public void addItem(@Valid
+                           @RequestParam("itemName") 
+                           @NotBlank
+                           @Size(min = 1, max = 30)
+                           @Pattern(regexp = "^[a-zA-Z\\u4e00-\\u9fa50-9_]+$", message = "items can only contain letters, number and underscores")
+                           String itemName)
        {
         votingService.addItem(itemName);
        }
@@ -63,12 +71,7 @@ public class VotingController
          System.console().printf("更新 %d to %s\n", request.getItemId(), request.getNewName());
           votingService.updateItemsName(request.getItemId(), request.getNewName());
        }
-      //  @PutMapping("/item")
-      //  public void updateItemName(@RequestParam("itemId") Long itemId, @RequestParam("newName") String newName)
-      //  {
-      //     System.console().printf("Update %d to %s\n", itemId, newName);
-      //     votingService.updateItemsName(itemId, newName);
-      //  }
+
        @DeleteMapping("/item")
        public void deleteItem(@RequestParam("itemId") Long itemId)
        {
