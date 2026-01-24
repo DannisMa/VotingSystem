@@ -27,4 +27,7 @@ public interface VotingItemRepository extends JpaRepository<VotingItem, Long>
 
     @Procedure("sp_update_item_name")
     void updateItemsName(Long itemId, String newName);
+
+    @Procedure("sp_delete_item")
+    void deleteItem(Long itemId);
 }

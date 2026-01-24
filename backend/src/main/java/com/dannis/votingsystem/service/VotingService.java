@@ -57,9 +57,15 @@ public class VotingService {
         return records;
     }
 
-     @Transactional
+    @Transactional
     public void updateItemsName(Long itemId, String newName)
     {
         votingItemRepository.updateItemsName(itemId, newName);
+    }
+
+    @Transactional
+    public void deleteItem(Long itemId)
+    {
+        votingItemRepository.deleteItem(itemId);
     }
 }

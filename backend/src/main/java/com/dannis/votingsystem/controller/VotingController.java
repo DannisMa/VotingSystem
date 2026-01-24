@@ -65,6 +65,6 @@ public class VotingController
        @DeleteMapping("/item")
        public void deleteItem(@RequestParam("itemId") Long itemId)
        {
-        
+          votingService.deleteItem(itemId);
        }
 }
