@@ -69,7 +69,7 @@ const deleteItem = async (itemId) =>
 {
     try 
     {
-        await axios.delete(`${API_URL}/item/${itemId}`, {
+        await axios.delete(`${API_URL}/item?itemId=${itemId}`, {
             auth: {
                 username: account.value,
                 password: password.value

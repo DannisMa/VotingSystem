@@ -3,6 +3,7 @@ package com.dannis.votingsystem.controller;
 import java.util.List;
 
 import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -18,6 +19,8 @@ import com.dannis.votingsystem.service.VotingService;
 import jakarta.annotation.security.PermitAll;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+
 
 
 @RestController
@@ -52,5 +55,16 @@ public class VotingController
        public List<UserVotingRecordResponse> getUserRecords(@PathVariable String userName) 
        {
             return votingService.getUserVotingRecords(userName);
+       }
+
+       @PutMapping("/item")
+       public void updateItemName(@RequestParam("itemId") Long itemId, @RequestParam("newName") String newName)
+       {
+        
+       }
+       @DeleteMapping("/item")
+       public void deleteItem(@RequestParam("itemId") Long itemId)
+       {
+        
        }
 }
