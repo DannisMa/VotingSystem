@@ -32,6 +32,12 @@ const addItem = async () =>
 {
     try 
     {
+        const invaildChars = /[\\\/:\*\?"<>\|]/;
+        if(invaildChars.test(newItemName.value))
+        {
+            alert('物品名稱包含不允許的字元：\\ / : * ? " < > |');
+            return;   
+        }
         await axios.post(`${API_URL}/item?itemName=${newItemName.value}`, {}, {
             auth: {
                 username: account.value,
@@ -51,7 +57,14 @@ const updateItemName =async (itemId, newName) =>
 {
     try 
     {
-        await axios.put(`${API_URL}/item?itemId=${itemId}&newName=${newName}`, {}, {
+        const invaildChars = /[\\\/:\*\?"<>\|]/;
+        if(invaildChars.test(newName))
+        {
+            alert('物品名稱包含不允許的字元：\\ / : * ? " < > |');
+            return;   
+        }
+        const payload = {"itemId": itemId, "newName": newName};
+        await axios.put(`${API_URL}/item`, payload, {
             auth: {
                 username: account.value,
                 password: password.value
