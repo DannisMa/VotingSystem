@@ -21,7 +21,7 @@ begin
             rollback;
             raise;
 end;
-/
+
 create or replace procedure sp_vote_action(p_user_name in varchar2, p_item_id in number) is
 begin
     insert into voting_records(user_name, item_id) values(p_user_name, p_item_id);
@@ -32,4 +32,13 @@ begin
             rollback;
             raise;
 end;
-/
+
+create or replace procedure sp_update_item_name(p_item_id in number, p_new_name in varchar2) is
+begin
+    update voting_items set item_name = p_new_name where id = p_item_id;
+    commit;
+    exception
+        when others then
+            rollback;
+            raise;
+end;
