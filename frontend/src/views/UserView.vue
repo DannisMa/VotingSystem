@@ -12,9 +12,6 @@ const fetchItems = async () =>
     {
         const response = await fetch(`${API_URL}/items`);
         const data = await response.json();
-        // data.forEach(element => {
-        //     console.log('ID:', element.id, 'Name:', element.itemName, 'Vote:', element.voteCount);
-        // });
         items.value = data;
     }   
     catch (error) 
@@ -48,6 +45,7 @@ const submitVote = async () =>
         const payload = {"userName": userName.value, "itemIds": selectedItem.value};
         await axios.post(`${API_URL}/vote`, payload);
         alert('投票成功');
+        fetchItems();
     }catch(error)
     {
         alert('投票失敗');
