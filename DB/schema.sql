@@ -42,3 +42,14 @@ begin
             rollback;
             raise;
 end;
+
+create or replace procedure sp_delete_item(p_item_id in number) is
+begin
+    delete from voting_records where item_id = p_item_id;
+    delete from voting_items where id = p_item_id;
+    commit;
+exception
+    when others then
+        rollback;
+        raise;
+end;
