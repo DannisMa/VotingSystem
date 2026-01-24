@@ -104,3 +104,5 @@
     * 再輸入 `npm run dev`
     * 點擊終端機顯示的網址`http://localhost:5173`進入投票系統首頁。
     * 後端操作網址`http://localhost:5173/admin`進入後台系統。
+## Demo 影片
+[![IMAGE ALT TEXT](http://img.youtube.com/vi/"oN3BuH4UAqU"/0.jpg)](https://www.youtube.com/watch?v="oN3BuH4UAqU" "投票系統Demo")
