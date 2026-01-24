@@ -73,7 +73,7 @@
 
 ## 本地部署步驟
 1. 環境需求
-    在開始之前，請確保您的電腦已安裝以下工具：
+    * 在開始之前，請確保您的電腦已安裝以下工具：
     * **JDK**: 17 或以上版本
     * **Node.js**: 18.0.0 或以上版本
     * **Database**: Oracle Database
@@ -84,25 +84,23 @@
 `docker run -d --name oracle-db -p 1521:1521 -e ORACLE_PASSWORD=secret gvenzl/oracle-xe`
 
 3. 使用DBeaver連線建立DDL
-    連線資訊:
+    * 連線資訊:
         * Host: localhost
-        *Port: 1521
-        *Database (SID): XE (這是 Express Edition 預設的 ID)
-        *Username: SYSTEM (預設管理員帳號)
-        *Password: secret (剛剛在 Docker 指令裡設定的密碼)
+        * Port: 1521
+        * Database (SID): XE (這是 Express Edition 預設的 ID)
+        * Username: SYSTEM (預設管理員帳號)
+        * Password: secret (剛剛在 Docker 指令裡設定的密碼)
 4. 建立DDL、DML
-    在DB資料夾中schema.sql有指令，可複製貼上DBeaver中的Script並執行，確保資料庫有對應表格以及Stored Procedure
+    * 在DB資料夾中schema.sql有指令，可複製貼上DBeaver中的Script並執行，確保資料庫有對應表格以及Stored Procedure
 
 5. 啟動Application Server
-    進入backend資料夾中，在terminal中輸入
-    `./mvnw spring-boot:run`
-    當看到 `Started Application in ... seconds` 即代表後端已在 `http://localhost:8080` 啟動。
-    預設管理員帳號為 admin 密碼為 123
+    * 進入backend資料夾中，在terminal中輸入
+    * `./mvnw spring-boot:run`
+    * 當看到 `Started Application in ... seconds` 即代表後端已在 `http://localhost:8080` 啟動。
+    * 預設管理員帳號為 admin 密碼為 123
 
 5. 啟動Web Server
-    進入frontend資料夾中，在terminal中輸入
-    `npm install`
-    再輸入
-    `npm run dev`
-    點擊終端機顯示的網址`http://localhost:5173`進入投票系統首頁。
-    後端操作網址`http://localhost:5173/admin`進入後台系統。
+    * 進入frontend資料夾中，在terminal中輸入 `npm install`
+    * 再輸入 `npm run dev`
+    * 點擊終端機顯示的網址`http://localhost:5173`進入投票系統首頁。
+    * 後端操作網址`http://localhost:5173/admin`進入後台系統。
