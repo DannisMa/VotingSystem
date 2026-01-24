@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.dannis.votingsystem.dto.UpdateItemRequest;
 import com.dannis.votingsystem.dto.UserVotingRecordResponse;
 import com.dannis.votingsystem.dto.VoteRequest;
 import com.dannis.votingsystem.dto.VotingItemResponse;
@@ -56,13 +57,18 @@ public class VotingController
        {
             return votingService.getUserVotingRecords(userName);
        }
-
-       @PutMapping("/item")
-       public void updateItemName(@RequestParam("itemId") Long itemId, @RequestParam("newName") String newName)
+      @PutMapping("/item")
+       public void updateItemName(@Valid @RequestBody UpdateItemRequest request)
        {
-          System.console().printf("Update %d to %s\n", itemId, newName);
-          votingService.updateItemsName(itemId, newName);
+         System.console().printf("更新 %d to %s\n", request.getItemId(), request.getNewName());
+          votingService.updateItemsName(request.getItemId(), request.getNewName());
        }
+      //  @PutMapping("/item")
+      //  public void updateItemName(@RequestParam("itemId") Long itemId, @RequestParam("newName") String newName)
+      //  {
+      //     System.console().printf("Update %d to %s\n", itemId, newName);
+      //     votingService.updateItemsName(itemId, newName);
+      //  }
        @DeleteMapping("/item")
        public void deleteItem(@RequestParam("itemId") Long itemId)
        {
