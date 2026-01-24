@@ -1,5 +1,6 @@
 package com.dannis.votingsystem.service;
 
+import java.util.Collections;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
@@ -36,7 +37,9 @@ public class VotingService {
     @Transactional
     public void vote(VoteRequest request)
     {
-        for(Long itemId : request.getItemIds())
+        List<Long> itemIds = request.getItemIds();
+        Collections.sort(itemIds);
+        for(Long itemId : itemIds)
         {
             votingItemRepository.vote(request.getUserName(), itemId);
         }
