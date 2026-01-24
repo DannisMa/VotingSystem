@@ -6,7 +6,7 @@
 
 * 語言 : JavaScript 
 * 框架 : Vue
-* 通訊 : Axiosㄋ
+* 通訊 : Axios
 
 ### 功能
 1. 投票者頁面
