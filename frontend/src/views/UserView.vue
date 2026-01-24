@@ -31,6 +31,12 @@ const submitVote = async () =>
         alert('請輸入使用者名稱');
         return;   
     }
+    const invaildChars = /[\\\/:\*\?"<>\|]/;
+    if(invaildChars.test(userName.value))
+    {
+        alert('使用者名稱包含不允許的字元：\\ / : * ? " < > |');
+        return;   
+    }
     if(selectedItem.value.length === 0)
     {
         alert('請選擇投票項目');
