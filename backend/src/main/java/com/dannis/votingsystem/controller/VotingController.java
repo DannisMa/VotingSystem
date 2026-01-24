@@ -3,10 +3,12 @@ package com.dannis.votingsystem.controller;
 import java.util.List;
 
 import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.dannis.votingsystem.dto.UserVotingRecordResponse;
@@ -14,8 +16,11 @@ import com.dannis.votingsystem.dto.VoteRequest;
 import com.dannis.votingsystem.dto.VotingItemResponse;
 import com.dannis.votingsystem.service.VotingService;
 
+import jakarta.annotation.security.PermitAll;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+
 
 
 @RestController
@@ -27,13 +32,14 @@ public class VotingController
        private final VotingService votingService;
        
        @GetMapping("/items")
+       @PermitAll
        public List<VotingItemResponse> getAllVotingItems() 
        {
-        return votingService.getAllVotingItems();
+          return votingService.getAllVotingItems();
        }
 
        @PostMapping("/item")
-       public void addItem(String itemName)
+       public void addItem(@RequestParam("itemName") String itemName)
        {
         votingService.addItem(itemName);
        }
@@ -48,5 +54,17 @@ public class VotingController
        public List<UserVotingRecordResponse> getUserRecords(@PathVariable String userName) 
        {
             return votingService.getUserVotingRecords(userName);
+       }
+
+       @PutMapping("/item")
+       public void updateItemName(@RequestParam("itemId") Long itemId, @RequestParam("newName") String newName)
+       {
+          System.console().printf("Update %d to %s\n", itemId, newName);
+          votingService.updateItemsName(itemId, newName);
+       }
+       @DeleteMapping("/item")
+       public void deleteItem(@RequestParam("itemId") Long itemId)
+       {
+          votingService.deleteItem(itemId);
        }
 }
